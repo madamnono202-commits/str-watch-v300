@@ -30,7 +30,7 @@ const heroSlides = [
     subtitle: "Save on Top Watches",
     description: "We find the best prices across retailers so you don't have to. Updated daily with fresh deals.",
     cta: "See Today's Deals",
-    ctaLink: "/shop",
+    ctaLink: "/cart",
     gradient: "from-[#0D0D0D] via-[#112240] to-[#1E90FF]",
   },
 ];
@@ -259,7 +259,7 @@ export default function Home() {
       <section className="py-16 bg-gray-50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-heading text-3xl font-bold text-primary-dark">What Our Customers Say</h2>
+            <h2 className="font-heading text-3xl font-bold text-primary-dark">What Our Readers Say</h2>
             <p className="mt-2 text-secondary">Real stories from watch enthusiasts who found their perfect match through WristNerd.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

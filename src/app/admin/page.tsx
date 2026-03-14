@@ -17,12 +17,12 @@ const mockStats = {
   conversionRate: 3.2,
 };
 
-const mockOrders = [
-  { id: "ORD-3001", customer: "Sarah M.", product: "Apex Ultra Pro", total: "$499", status: "Delivered", date: "2026-03-14" },
-  { id: "ORD-3002", customer: "James W.", product: "Pulse Fit X", total: "$279", status: "Shipped", date: "2026-03-13" },
-  { id: "ORD-3003", customer: "Emily R.", product: "Nova Series 7", total: "$399", status: "Processing", date: "2026-03-13" },
-  { id: "ORD-3004", customer: "Mike T.", product: "Trail Master GPS", total: "$349", status: "Pending", date: "2026-03-12" },
-  { id: "ORD-3005", customer: "Lisa P.", product: "Chrono Classic", total: "$599", status: "Delivered", date: "2026-03-12" },
+const mockClicks = [
+  { id: "CLK-3001", source: "Google Search", product: "Apex Ultra Pro", commission: "$24.95", status: "Converted", date: "2026-03-14" },
+  { id: "CLK-3002", source: "Blog Article", product: "Pulse Fit X", commission: "$13.95", status: "Converted", date: "2026-03-13" },
+  { id: "CLK-3003", source: "Comparison Page", product: "Nova Series 7", commission: "$19.95", status: "Clicked", date: "2026-03-13" },
+  { id: "CLK-3004", source: "Homepage", product: "Trail Master GPS", commission: "$17.45", status: "Pending", date: "2026-03-12" },
+  { id: "CLK-3005", source: "NerdBot Chat", product: "Chrono Classic", commission: "$29.95", status: "Converted", date: "2026-03-12" },
 ];
 
 export default function AdminPage() {
@@ -102,30 +102,29 @@ export default function AdminPage() {
                     <table className="w-full">
                       <thead>
                         <tr className="bg-gray-50 text-xs text-secondary-light uppercase">
-                          <th className="px-4 py-2 text-left">Order ID</th>
-                          <th className="px-4 py-2 text-left">Customer</th>
+                          <th className="px-4 py-2 text-left">Click ID</th>
+                          <th className="px-4 py-2 text-left">Source</th>
                           <th className="px-4 py-2 text-left">Product</th>
-                          <th className="px-4 py-2 text-left">Total</th>
+                          <th className="px-4 py-2 text-left">Commission</th>
                           <th className="px-4 py-2 text-left">Status</th>
                           <th className="px-4 py-2 text-left">Date</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {mockOrders.map((order) => (
-                          <tr key={order.id} className="border-t border-card-border text-sm">
-                            <td className="px-4 py-3 font-ui text-primary-dark">{order.id}</td>
-                            <td className="px-4 py-3 text-secondary">{order.customer}</td>
-                            <td className="px-4 py-3 text-secondary">{order.product}</td>
-                            <td className="px-4 py-3 font-semibold text-primary-dark">{order.total}</td>
+                        {mockClicks.map((click) => (
+                          <tr key={click.id} className="border-t border-card-border text-sm">
+                            <td className="px-4 py-3 font-ui text-primary-dark">{click.id}</td>
+                            <td className="px-4 py-3 text-secondary">{click.source}</td>
+                            <td className="px-4 py-3 text-secondary">{click.product}</td>
+                            <td className="px-4 py-3 font-semibold text-primary-dark">{click.commission}</td>
                             <td className="px-4 py-3">
                               <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                                order.status === "Delivered" ? "bg-green-100 text-green-700" :
-                                order.status === "Shipped" ? "bg-blue-100 text-blue-700" :
-                                order.status === "Processing" ? "bg-amber-100 text-amber-700" :
-                                "bg-gray-100 text-gray-700"
-                              }`}>{order.status}</span>
+                                click.status === "Converted" ? "bg-green-100 text-green-700" :
+                                click.status === "Clicked" ? "bg-blue-100 text-blue-700" :
+                                "bg-amber-100 text-amber-700"
+                              }`}>{click.status}</span>
                             </td>
-                            <td className="px-4 py-3 text-secondary-light">{order.date}</td>
+                            <td className="px-4 py-3 text-secondary-light">{click.date}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -181,7 +180,7 @@ export default function AdminPage() {
                         <th className="px-4 py-3 text-left">Brand</th>
                         <th className="px-4 py-3 text-left">Category</th>
                         <th className="px-4 py-3 text-left">Price</th>
-                        <th className="px-4 py-3 text-left">Stock</th>
+                        <th className="px-4 py-3 text-left">Affiliate Link</th>
                         <th className="px-4 py-3 text-left">Actions</th>
                       </tr>
                     </thead>
@@ -200,8 +199,8 @@ export default function AdminPage() {
                           <td className="px-4 py-3 text-secondary">{product.category}</td>
                           <td className="px-4 py-3 font-semibold text-primary-dark">${product.price}</td>
                           <td className="px-4 py-3">
-                            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${product.inStock ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
-                              {product.inStock ? "In Stock" : "Out of Stock"}
+                            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${product.affiliateUrl ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                              {product.affiliateUrl ? "Active" : "Missing"}
                             </span>
                           </td>
                           <td className="px-4 py-3">
@@ -257,31 +256,30 @@ export default function AdminPage() {
                   <table className="w-full">
                     <thead>
                       <tr className="bg-gray-50 text-xs text-secondary-light uppercase">
-                        <th className="px-4 py-3 text-left">Order ID</th>
-                        <th className="px-4 py-3 text-left">Customer</th>
+                        <th className="px-4 py-3 text-left">Click ID</th>
+                        <th className="px-4 py-3 text-left">Source</th>
                         <th className="px-4 py-3 text-left">Product</th>
-                        <th className="px-4 py-3 text-left">Total</th>
+                        <th className="px-4 py-3 text-left">Commission</th>
                         <th className="px-4 py-3 text-left">Status</th>
                         <th className="px-4 py-3 text-left">Date</th>
                         <th className="px-4 py-3 text-left">Actions</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {mockOrders.map((order) => (
-                        <tr key={order.id} className="border-t border-card-border text-sm">
-                          <td className="px-4 py-3 font-ui text-primary-dark">{order.id}</td>
-                          <td className="px-4 py-3 text-secondary">{order.customer}</td>
-                          <td className="px-4 py-3 text-secondary">{order.product}</td>
-                          <td className="px-4 py-3 font-semibold">{order.total}</td>
+                      {mockClicks.map((click) => (
+                        <tr key={click.id} className="border-t border-card-border text-sm">
+                          <td className="px-4 py-3 font-ui text-primary-dark">{click.id}</td>
+                          <td className="px-4 py-3 text-secondary">{click.source}</td>
+                          <td className="px-4 py-3 text-secondary">{click.product}</td>
+                          <td className="px-4 py-3 font-semibold">{click.commission}</td>
                           <td className="px-4 py-3">
                             <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                              order.status === "Delivered" ? "bg-green-100 text-green-700" :
-                              order.status === "Shipped" ? "bg-blue-100 text-blue-700" :
-                              order.status === "Processing" ? "bg-amber-100 text-amber-700" :
-                              "bg-gray-100 text-gray-700"
-                            }`}>{order.status}</span>
+                              click.status === "Converted" ? "bg-green-100 text-green-700" :
+                              click.status === "Clicked" ? "bg-blue-100 text-blue-700" :
+                              "bg-amber-100 text-amber-700"
+                            }`}>{click.status}</span>
                           </td>
-                          <td className="px-4 py-3 text-secondary-light">{order.date}</td>
+                          <td className="px-4 py-3 text-secondary-light">{click.date}</td>
                           <td className="px-4 py-3"><button className="text-sm text-accent-blue hover:text-accent-blue-hover">View</button></td>
                         </tr>
                       ))}
@@ -329,7 +327,7 @@ export default function AdminPage() {
                             <p className="text-xs text-secondary-light">Joined {i + 1} day{i > 0 ? "s" : ""} ago</p>
                           </div>
                         </div>
-                        <span className="text-xs text-secondary-light">{user.orders} orders</span>
+                        <span className="text-xs text-secondary-light">{user.orders} clicks</span>
                       </div>
                     ))}
                   </div>

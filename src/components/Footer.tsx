@@ -97,9 +97,9 @@ export default function Footer() {
               {[
                 { label: "Help Center", href: "/support" },
                 { label: "Contact Us", href: "/support" },
-                { label: "Returns", href: "/support" },
-                { label: "Warranty", href: "/support" },
-                { label: "Shipping Info", href: "/support" },
+                { label: "Affiliate Disclosure", href: "/support" },
+                { label: "Review Process", href: "/support" },
+                { label: "Partner With Us", href: "/support" },
               ].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-sm hover:text-accent-blue transition-colors">
@@ -118,12 +118,12 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
             <p>&copy; 2026 WristNerd. All rights reserved. As an affiliate, we may earn commissions from qualifying purchases.</p>
             <div className="flex gap-6">
-              <a href="#" className="hover:text-accent-blue transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-accent-blue transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-accent-blue transition-colors">Cookie Policy</a>
+              <Link href="/support" className="hover:text-accent-blue transition-colors">Privacy Policy</Link>
+              <Link href="/support" className="hover:text-accent-blue transition-colors">Terms of Service</Link>
+              <Link href="/support" className="hover:text-accent-blue transition-colors">Cookie Policy</Link>
             </div>
             <div className="flex items-center gap-2 text-xs">
-              <span className="font-ui">Affiliate Disclosure</span>
+              <Link href="/support" className="font-ui hover:text-accent-blue transition-colors">Affiliate Disclosure</Link>
             </div>
           </div>
         </div>

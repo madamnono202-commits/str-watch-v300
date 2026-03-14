@@ -159,19 +159,19 @@ export default function AccountPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-primary-dark mb-1">First Name</label>
-                    <input type="text" defaultValue="John" className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue" />
+                    <input type="text" placeholder="First name" className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-primary-dark mb-1">Last Name</label>
-                    <input type="text" defaultValue="Doe" className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue" />
+                    <input type="text" placeholder="Last name" className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-primary-dark mb-1">Email</label>
-                    <input type="email" defaultValue="john@example.com" className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue" />
+                    <input type="email" placeholder="you@example.com" className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-primary-dark mb-1">Phone</label>
-                    <input type="tel" defaultValue="+1 (555) 123-4567" className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue" />
+                    <input type="tel" placeholder="+1 (555) 000-0000" className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue" />
                   </div>
                 </div>
                 <div className="mt-6 flex gap-3">

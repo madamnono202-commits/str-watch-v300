@@ -11,9 +11,10 @@ export default function Header() {
   const navLinks = [
     { href: "/shop", label: "Reviews" },
     { href: "/compare", label: "Compare" },
+    { href: "/cart", label: "Deals" },
     { href: "/blog", label: "Blog" },
-    { href: "/shop", label: "Deals" },
     { href: "/about", label: "About" },
+    { href: "/support", label: "Support" },
   ];
 
   return (
@@ -32,7 +33,7 @@ export default function Header() {
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
-                key={link.href}
+                key={link.label}
                 href={link.href}
                 className="text-sm font-medium text-secondary-light hover:text-accent-blue transition-colors duration-150"
               >
@@ -85,7 +86,7 @@ export default function Header() {
           <nav className="mx-auto max-w-7xl px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <Link
-                key={link.href}
+                key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="block text-sm font-medium text-secondary-light hover:text-accent-blue transition-colors"

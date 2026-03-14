@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     question: "Is my watch water resistant?",
-    answer: "Water resistance varies by model. Most of our watches are rated at 5 ATM (50m), suitable for swimming. The Apex Ultra Pro and Trail Master GPS are rated at 10 ATM (100m). Check the product specifications for your specific model.",
+    answer: "Water resistance varies by model. Most watches we review are rated at 5 ATM (50m), suitable for swimming. The Apex Ultra Pro and Trail Master GPS are rated at 10 ATM (100m). Check the product specifications on each review page for details.",
   },
   {
     question: "How does the AI recommendation system work?",

@@ -58,7 +58,7 @@ export default function BlogDetailPage({ params }: { params: Promise<{ slug: str
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex gap-12">
+        <div className="flex flex-col lg:flex-row gap-12">
           {/* Main Content */}
           <article className="flex-1 max-w-4xl">
             <div className="prose prose-lg max-w-none">

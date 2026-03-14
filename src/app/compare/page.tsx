@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, X, Sparkles, Check, Minus } from "lucide-react";
+import { Plus, X, Sparkles, Check, Minus, ExternalLink } from "lucide-react";
 import { products } from "@/data/products";
 import type { Product } from "@/data/products";
 
@@ -176,6 +176,21 @@ export default function ComparePage() {
                     ))}
                   </tr>
                 ))}
+                <tr className="border-b border-card-border">
+                  <td className="p-3 text-sm font-medium text-primary-dark">Best Deal</td>
+                  {selectedProducts.map((p) => (
+                    <td key={p.id} className="p-3 text-center">
+                      <a
+                        href={p.affiliateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white hover:bg-accent-blue-hover transition-colors shadow-[0_4px_12px_var(--btn-shadow)]"
+                      >
+                        View Deal <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </td>
+                  ))}
+                </tr>
                 <tr className="border-b border-card-border">
                   <td className="p-3 text-sm font-medium text-primary-dark">Key Features</td>
                   {selectedProducts.map((p) => (

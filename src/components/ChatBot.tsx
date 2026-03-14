@@ -37,7 +37,13 @@ export default function ChatBot() {
       const botMsg: Message = {
         role: "bot",
         content:
-          "Great question! Our AI recommendation engine is analyzing the latest reviews and deals. In a full implementation, I would connect to our AI backend to provide personalized watch recommendations and the best affiliate deals based on your needs and preferences.",
+          input.toLowerCase().includes("fitness")
+            ? "For fitness, I'd recommend the Pulse Fit X — it has dual-GPS, 100+ sport modes, and advanced running dynamics. It's currently on sale! Check out our full review on the Reviews page for details and the best price."
+            : input.toLowerCase().includes("luxury") || input.toLowerCase().includes("compare")
+            ? "Our top luxury picks are the Chrono Classic Digital and the Nova Series 7. Head to the Compare page to see them side-by-side with AI-powered analysis, or check each review for the best deal from trusted retailers."
+            : input.toLowerCase().includes("deal") || input.toLowerCase().includes("price") || input.toLowerCase().includes("sale")
+            ? "Check out our Deals page for today's best prices! We track prices across top retailers daily. Right now, the Apex Ultra Pro and Trail Master GPS both have great discounts."
+            : "Great question! Based on trending reviews, I'd suggest checking out our top-rated watches on the Reviews page. You can also use our Compare tool to find the perfect match for your needs, or visit the Deals page for the best prices today!",
       };
       setMessages((prev) => [...prev, botMsg]);
     }, 1000);

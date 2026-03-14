@@ -60,7 +60,7 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl font-bold text-primary-dark">Our Mission & Values</h2>
             <p className="mt-2 text-secondary max-w-2xl mx-auto">
-              We&apos;re on a mission to make advanced health and fitness technology accessible to everyone through intelligent, beautifully designed smartwatches.
+              We&apos;re on a mission to help everyone find their perfect smartwatch through honest, AI-powered reviews, detailed comparisons, and the best deals from trusted retailers.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
